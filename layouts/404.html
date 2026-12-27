@@ -1,0 +1,15 @@
+{{- define "main" }}
+{{- /* Page served by the host for an address that does not exist
+  (404.html at the root: GitHub Pages, Netlify, Cloudflare Pages...).
+  Links are root-relative, since the page is shown at any address. */}}
+<div class="not-found">
+<p class="status">404 Not Found</p>
+<p>{{ T "notFoundText" | safeHTML }}</p>
+<ul>
+  <li><a href="{{ "" | relLangURL }}">{{ T "backHome" }}</a></li>
+  {{- with site.GetPage "/tags" }}
+  <li><a href="{{ .RelPermalink }}">{{ T "notFoundTags" }}</a></li>
+  {{- end }}
+</ul>
+</div>
+{{- end }}

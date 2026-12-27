@@ -806,6 +806,31 @@ label.marginnote-ind {
 	}
 }
 
+/* ---------- Not found (404.html) ---------- */
+/* The status in a frame, as the subtitle, then a short text and links */
+.not-found { margin: calc(2 * var(--line)) 0; }
+
+.not-found .status {
+	margin: 0 6ch calc(2 * var(--line));
+	padding: 0 1ch;
+	border-style: solid;
+	border-width: 1.4em 0.6em;
+	border-width: 1lh 1ch;
+	border-image: var(--ascii-frame) 140 60 round;
+	line-height: 1.4; /* same as code, so the frame cells match */
+	text-align: center;
+	font-weight: 700;
+}
+
+.not-found > :not(.status) { margin-left: var(--indent); }
+.not-found ul { list-style: none; padding: 0; }
+.not-found li { padding-left: 4ch; text-indent: -4ch; }
+.not-found li::before { content: "*   "; white-space: pre; }
+
+@media (max-width: 640px) {
+	.not-found .status { margin-left: 0; margin-right: 0; }
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
 	body {
