@@ -1,1 +1,26 @@
-<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }} {{ if strings.HasPrefix .Destination "http" }} target="_blank" {{ end }} >{{ .Text | safeHTML }}</a>
+{{- /*
+  Links. Relative links to other notes are resolved to their URL, so links
+  written in Obsidian ("Use [[Wikilinks]]" off, relative paths) work:
+    [DKIM](../dkim/index.md)   [SPF](spf.md#records)   [Note](my%20note.md)
+  Links to page resources (attachments) are resolved too. External links
+  open in a new tab, as before.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) $u.Path -}}
+  {{- $target := or (.PageInner.GetPage $u.Path) (.PageInner.GetPage (strings.TrimSuffix ".md" $u.Path)) -}}
+  {{- with $target -}}
+    {{- $href = .RelPermalink -}}
+  {{- else -}}
+    {{- with .PageInner.Resources.Get $u.Path -}}{{- $href = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+  {{- if and $target $u.Fragment -}}{{- $href = printf "%s#%s" $href ($u.Fragment | anchorize) -}}{{- end -}}
+{{- else if and (not $u.IsAbs) $u.Fragment -}}
+  {{- /* Same-page heading link, as Obsidian writes it: #My%20Heading -> #my-heading */ -}}
+  {{- $href = printf "#%s" ($u.Fragment | anchorize) -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"
+{{- with .Title }} title="{{ . }}"{{ end }}
+{{- if in (slice "http" "https") $u.Scheme }} target="_blank" rel="noopener"{{ end -}}
+>{{ .Text }}</a>
+{{- /* */ -}}

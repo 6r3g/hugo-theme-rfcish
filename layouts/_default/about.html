@@ -1,0 +1,8 @@
+{{- /* Standalone pages (About, Contact...): the text only, between header
+  and footer. Selected with "layout: about" in the page's front matter;
+  such pages are also left out of the home page list. */ -}}
+{{ define "main" -}}
+<div class="page-text">
+{{ .Content -}}
+</div>
+{{ end -}}

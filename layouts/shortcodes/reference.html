@@ -1,0 +1,7 @@
+{{- /*
+  Reference entry, linkable as #ref-<label in lowercase>:
+    {{< reference "RFC7322" >}}Flanagan, H. and S. Ginoza, "RFC Style Guide", RFC 7322, September 2014.{{< /reference >}}
+  Cite it in the text with a normal Markdown link: [[RFC7322]](#ref-rfc7322)
+*/ -}}
+{{- $label := .Get 0 -}}
+<div class="ref" id="ref-{{ lower $label }}"><span>[{{ $label }}]</span><span>{{ .Inner | .Page.RenderString }}</span></div>

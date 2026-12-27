@@ -1,0 +1,5 @@
+{{- /* Status of a post, in capitals as in RFC headers: DRAFT for a draft
+  (built only by "hugo -D" or "hugo server -D"), PUBLISHED otherwise.
+  Both words come from the translation files. */ -}}
+{{- $label := cond .Draft (T "statusDraft") (T "statusPublished") -}}
+{{- return (upper $label) -}}

@@ -1,0 +1,18 @@
+{{- /* One post of a list, as in the list of RFCish Notes:
+  Title ..................................... 2026-11-20
+  #tag  #tag
+  Status: DRAFT.
+  The status line only appears for drafts, shown by "hugo server -D". */ -}}
+<li class="entry">
+	<div class="head">
+		<a class="title" href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
+		{{- if not .Date.IsZero }}
+		<span class="lead" aria-hidden="true"></span>
+		<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+		{{- end }}
+	</div>
+	{{- partial "tags.html" (dict "tags" (.GetTerms "tags")) }}
+	{{- if .Draft }}
+	<div class="meta"><span class="k">{{ T "status" }}</span> {{ partial "rfc-status.html" . }}.</div>
+	{{- end }}
+</li>

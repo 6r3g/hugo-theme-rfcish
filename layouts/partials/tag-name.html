@@ -1,0 +1,6 @@
+{{- /* Name of a tag as written in the notes ("file-read", not Hugo's title
+  case "File-Read"), unless content/tags/<tag>/_index.md gives a title.
+  Input: the tag's page. */ -}}
+{{- $name := .LinkTitle -}}
+{{- if and (not .File) .Data.Term -}}{{- $name = .Data.Term -}}{{- end -}}
+{{- return $name -}}

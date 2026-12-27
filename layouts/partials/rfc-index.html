@@ -1,0 +1,7 @@
+{{- /* Flat list of notes, newest first, used by every page list (home,
+  sections, tags, categories, series). Input: a page collection. */ -}}
+<ul class="rfc-index">
+	{{- range . }}
+	{{ partial "rfc-index-entry.html" . }}
+	{{- end }}
+</ul>

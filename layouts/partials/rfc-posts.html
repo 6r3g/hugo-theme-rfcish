@@ -1,0 +1,12 @@
+{{- /* Posts listed on the home page, newest first:
+  - pages at the root of content/ (content/my-post.md, content/my-post/index.md),
+  - plus the pages of the sections named in params.mainSections, if any,
+  - except standalone pages ("layout: about") and pages with "hidden: true". */ -}}
+{{- $sections := slice "" -}}
+{{- with site.Params.mainSections -}}
+  {{- if reflect.IsSlice . -}}{{- $sections = $sections | append . -}}{{- else -}}{{- $sections = $sections | append (slice .) -}}{{- end -}}
+{{- end -}}
+{{- $pages := where site.RegularPages "Section" "in" $sections -}}
+{{- $pages = where $pages "Params.layout" "ne" "about" -}}
+{{- $pages = where $pages "Params.hidden" "ne" true -}}
+{{- return $pages.ByDate.Reverse -}}

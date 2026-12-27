@@ -1,0 +1,8 @@
+{{- /* Tags as "#tag" links. Input: dict (tags: page collection, class: extra class) */ -}}
+{{- with .tags }}
+<ul class="tags{{ with $.class }} {{ . }}{{ end }}">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">#{{ partial "tag-name.html" . }}</a></li>
+  {{- end }}
+</ul>
+{{- end -}}

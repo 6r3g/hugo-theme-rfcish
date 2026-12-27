@@ -1,0 +1,28 @@
+{{- /*
+  Blockquotes and alerts (Obsidian callouts, GitHub alerts):
+    > [!note]            -> "Note:" box
+    > [!warning] Title   -> custom label
+    > [!tip]- Title      -> folded, opens on click (<details>, no JavaScript)
+    > [!tip]+ Title      -> foldable, open by default
+  Rendered as a framed aside with a bold label, in the style of RFC notes.
+*/ -}}
+{{- if eq .Type "alert" -}}
+{{- $type := lower .AlertType -}}
+{{- $key := printf "alert_%s" $type -}}
+{{- $label := or .AlertTitle (T $key) (title $type) -}}
+{{- if .AlertSign -}}
+<details class="note note-{{ $type }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+<summary><strong>{{ $label }}</strong></summary>
+{{ .Text }}
+</details>
+{{- else -}}
+<aside class="note note-{{ $type }}" role="note">
+<p class="note-label"><strong>{{ $label }}{{ if not .AlertTitle }}{{ T "colon" }}{{ end }}</strong></p>
+{{ .Text }}
+</aside>
+{{- end -}}
+{{- else -}}
+<blockquote>
+{{ .Text }}
+</blockquote>
+{{- end -}}

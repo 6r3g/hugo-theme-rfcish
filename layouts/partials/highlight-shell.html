@@ -1,0 +1,171 @@
+{{- /*
+  Small server-side highlighter for shell code (sh, bash, shell, zsh) and
+  shell sessions (console). Chroma colours only strings, comments, variables
+  and builtins in shell code, so a line like "tcpdump -i eth0 -w f.pcap"
+  stays plain; this one also colours the command and its options.
+
+  Called from the code block render hook with (dict "code" .Inner "lang" .Type).
+  Same output as Chroma (pre.chroma, one span.line per line, Chroma classes),
+  so the theme's syntax colours apply. No JavaScript.
+
+    command (first word, and after | && || ; ( $( `)   nf
+    option (-x, --long)                                  l
+    variable ($x, ${x}, NAME= in an assignment, and the
+      <name> placeholders of navi cheats)                nv
+    string ('...', "...", heredoc body)                  s1, s2, sh
+    comment (# ...)                                      c1
+    keyword (if then for do done case ...)               k
+    operator (| && ; > 2>&1 <<)                          o
+    prompt at the start of a line ("$ "; "# " in console) gp
+
+  It works line by line on patterns, not on a full grammar: quoted strings
+  and heredocs may span lines, but rare constructs can be coloured wrongly.
+  The text itself is never changed.
+*/ -}}
+{{- $re := `\\.|#.*|'[^']*'?|"(?:[^"\\]|\\.)*"?|\$\{[^}]*\}?|\$\(\(?|\$[A-Za-z_][A-Za-z0-9_]*|\$[0-9@#?$!*-]|&&|\|\||\|&|;;|[|&;()\x60]|<[A-Za-z_][A-Za-z0-9_-]*>|[0-9]*>>?&?[0-9]*-?|<<<|<<-?|<&|&>>?|<|[ \t]+|[^\s|&;<>()'"$\\\x60]+|.` -}}
+{{- $keywords := slice "if" "then" "else" "elif" "fi" "for" "while" "until" "do" "done" "case" "esac" "function" "select" "!" "{" "}" "[[" "]]" -}}
+{{- $cmdNext := slice "if" "then" "else" "elif" "while" "until" "do" "!" "{" -}}
+{{- $loops := slice "for" "case" "select" -}}
+{{- $wrappers := slice "sudo" "doas" "nohup" "exec" "command" "builtin" "env" "time" -}}
+{{- /* Options of these wrappers that take a value: sudo -u user cmd */ -}}
+{{- $wrapArgs := slice "-u" "-g" "-h" "-p" "-C" "-D" "-r" "-t" "-U" "-T" "-S" -}}
+{{- $cmdOps := slice "&&" "||" "|&" ";;" "|" "&" ";" "(" "$(" "$((" "\x60" -}}
+{{- $console := eq .lang "console" -}}
+{{- $cmd := true -}}{{- $expectIn := false -}}{{- $redir := false -}}{{- $afterAssign := false -}}
+{{- $inSq := false -}}{{- $inDq := false -}}
+{{- $skipArg := false -}}{{- $contd := false -}}{{- $hdWait := false -}}{{- $hdDelim := "" -}}{{- $hdTabs := false -}}{{- $hdPending := false -}}{{- $inHd := false -}}
+{{- $out := slice -}}
+{{- range split (strings.TrimRight "\n" .code) "\n" -}}
+  {{- $line := . -}}
+  {{- $lh := "" -}}
+  {{- $rest := $line -}}
+  {{- $lastTok := "" -}}
+  {{- $isCode := true -}}
+  {{- if $inHd -}}
+    {{- /* Heredoc body, up to and including its delimiter line */ -}}
+    {{- $lh = printf "<span class=\"sh\">%s</span>" (htmlEscape $line) -}}
+    {{- $t := $line }}{{ if $hdTabs }}{{ $t = strings.TrimLeft "\t" $line }}{{ end -}}
+    {{- if eq $t $hdDelim }}{{ $inHd = false }}{{ $cmd = true }}{{ end -}}
+    {{- $rest = "" -}}
+    {{- $isCode = false -}}
+  {{- else if and (not $inSq) (not $inDq) (not $contd) -}}
+    {{- /* A prompt at the start of a line: "$ " in shell code, "$ " or "# "
+      in a session (console), where the other lines are output */ -}}
+    {{- with findRE (cond $console `^[$#] ` `^\$ `) $line 1 -}}
+      {{- $p := index . 0 -}}
+      {{- $lh = printf "<span class=\"gp\">%s</span>" (htmlEscape $p) -}}
+      {{- $rest = strings.TrimPrefix $p $line -}}
+      {{- $cmd = true -}}
+    {{- else -}}
+      {{- if $console -}}
+        {{- $lh = htmlEscape $line -}}
+        {{- $rest = "" -}}
+        {{- $isCode = false -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* End of a quoted string opened on an earlier line */ -}}
+  {{- if and $isCode (or $inSq $inDq) -}}
+    {{- $m := cond $inSq (findRE `^[^']*'?` $rest 1) (findRE `^(?:[^"\\]|\\.)*"?` $rest 1) -}}
+    {{- $p := "" }}{{ with $m }}{{ $p = index . 0 }}{{ end -}}
+    {{- if $p -}}
+      {{- $lh = printf "%s<span class=\"%s\">%s</span>" $lh (cond $inSq "s1" "s2") (htmlEscape $p) -}}
+      {{- if or (and $inSq (hasSuffix $p "'")) (and $inDq (hasSuffix $p "\"")) }}{{ $inSq = false }}{{ $inDq = false }}{{ end -}}
+      {{- $rest = strings.TrimPrefix $p $rest -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $isCode (not $inSq) (not $inDq) -}}
+    {{- range $t := findRE $re $rest -}}
+      {{- $class := "" -}}
+      {{- $html := "" -}}
+      {{- if findRE `^[ \t]+$` $t -}}
+        {{- $afterAssign = false -}}
+      {{- else if hasPrefix $t "#" -}}
+        {{- $class = "c1" -}}
+      {{- else if or (hasPrefix $t "'") (hasPrefix $t "\"") -}}
+        {{- $sq := hasPrefix $t "'" -}}
+        {{- $class = cond $sq "s1" "s2" -}}
+        {{- if or (eq (len $t) 1) (not (hasSuffix $t (cond $sq "'" "\""))) -}}
+          {{- if $sq }}{{ $inSq = true }}{{ else }}{{ $inDq = true }}{{ end -}}
+        {{- end -}}
+        {{- if $hdWait -}}
+          {{- $hdDelim = strings.Trim $t "'\"" }}{{ $hdWait = false }}{{ $hdPending = true }}{{ $class = "sh" -}}
+        {{- else if and $cmd (not $afterAssign) -}}{{- $cmd = false -}}
+        {{- end -}}
+        {{- $afterAssign = false -}}
+      {{- else if and (hasPrefix $t "$") (not (hasPrefix $t "$(")) (gt (len $t) 1) -}}
+        {{- $class = "nv" -}}
+        {{- if and $cmd (not $afterAssign) }}{{ $cmd = false }}{{ end -}}
+        {{- $afterAssign = false -}}
+      {{- else if in $cmdOps $t -}}
+        {{- $class = "o" }}{{ $cmd = true }}{{ $expectIn = false }}{{ $redir = false }}{{ $skipArg = false -}}
+      {{- else if findRE `^<[A-Za-z_][A-Za-z0-9_-]*>$` $t 1 -}}
+        {{- /* navi placeholder: <name>, a value to fill in */ -}}
+        {{- $class = "nv" }}{{ $redir = false -}}
+        {{- if $cmd }}{{ $cmd = false }}{{ end -}}
+      {{- else if eq $t ")" -}}
+        {{- $class = "o" }}{{ $cmd = false -}}
+      {{- else if or (findRE `^[0-9]*[<>]` $t 1) (hasPrefix $t "&>") -}}
+        {{- $class = "o" -}}
+        {{- if or (eq $t "<<") (eq $t "<<-") -}}
+          {{- $hdWait = true }}{{ $hdTabs = eq $t "<<-" -}}
+        {{- else -}}
+          {{- /* 2>&1 and >&- name no file; the others are followed by one */ -}}
+          {{- $redir = not (findRE `&[0-9-]+$` $t 1) -}}
+        {{- end -}}
+      {{- else if and (hasPrefix $t "\\") (gt (len $t) 1) -}}
+        {{- /* escaped character: as is */ -}}
+        {{- if $cmd }}{{ $cmd = false }}{{ end -}}
+      {{- else if eq $t "\\" -}}
+        {{- /* line continuation */ -}}
+      {{- else if $hdWait -}}
+        {{- $hdDelim = $t }}{{ $hdWait = false }}{{ $hdPending = true }}{{ $class = "sh" -}}
+      {{- else if $redir -}}
+        {{- $redir = false -}}
+      {{- else if $skipArg -}}
+        {{- $skipArg = false -}}
+      {{- else if and $expectIn (eq $t "in") -}}
+        {{- $class = "k" }}{{ $expectIn = false }}{{ $cmd = false -}}
+      {{- else if $expectIn -}}
+        {{- $class = "nv" -}}
+      {{- else if $cmd -}}
+        {{- if in $keywords $t -}}
+          {{- $class = "k" -}}
+          {{- $cmd = in $cmdNext $t -}}
+          {{- $expectIn = in $loops $t -}}
+        {{- else if hasPrefix $t "-" -}}
+          {{- $class = "l" -}}
+          {{- $skipArg = in $wrapArgs $t -}}
+        {{- else if findRE `^[A-Za-z_][A-Za-z0-9_]*=` $t 1 -}}
+          {{- $parts := index (findRESubmatch `^([A-Za-z_][A-Za-z0-9_]*)=(.*)$` $t 1) 0 -}}
+          {{- $html = printf "<span class=\"nv\">%s</span>=%s" (index $parts 1) (htmlEscape (index $parts 2)) -}}
+          {{- $afterAssign = eq (index $parts 2) "" -}}
+        {{- else -}}
+          {{- $class = "nf" -}}
+          {{- $cmd = in $wrappers $t -}}
+        {{- end -}}
+      {{- else if eq $t "]]" -}}
+        {{- $class = "k" -}}
+      {{- else if findRE `^--?[A-Za-z0-9]` $t 1 -}}
+        {{- $class = "l" -}}
+      {{- end -}}
+      {{- if not $html -}}
+        {{- $html = cond (ne $class "") (printf "<span class=\"%s\">%s</span>" $class (htmlEscape $t)) (htmlEscape $t) -}}
+      {{- end -}}
+      {{- $lh = printf "%s%s" $lh $html -}}
+      {{- if not (findRE `^[ \t]+$` $t) }}{{ $lastTok = $t }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* End of line: a new command starts, unless the line goes on */ -}}
+  {{- if and $isCode (not $inSq) (not $inDq) (ne $lastTok "\\") -}}
+    {{- $cmd = true }}{{ $expectIn = false }}{{ $redir = false }}{{ $afterAssign = false }}{{ $hdWait = false }}{{ $skipArg = false -}}
+    {{- if $hdPending }}{{ $inHd = true }}{{ $hdPending = false }}{{ end -}}
+  {{- end -}}
+  {{- $contd = and $isCode (eq $lastTok "\\") -}}
+  {{- $out = $out | append $lh -}}
+{{- end -}}
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-{{ .lang }}" data-lang="{{ .lang }}">
+{{- range $out -}}<span class="line"><span class="cl">{{ . | safeHTML }}
+</span></span>{{- end -}}
+</code></pre></div>
+{{- /**/ -}}

@@ -1,0 +1,897 @@
+/* IBM Plex Mono, served by the site itself (no third-party request).
+   SIL Open Font License 1.1, see /fonts/IBM-Plex-Mono-OFL.txt.
+   Latin and Latin Extended subsets, regular and bold, roman and italic:
+   the browser only downloads the files a page actually uses. */
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-400-italic.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-700-italic.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-400-italic.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-700-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/ibm-plex-mono-latin-ext-700-italic.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------
+   RFCish: plain-text RFC look (RFC 7322), monospace, 72 columns.
+   Every colour goes through these variables; light-dark() follows the
+   reader's preference, with a neutral dark mode.
+   ------------------------------------------------------------------ */
+:root {
+	color-scheme: light dark;
+	--font-text: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+	--font-title: var(--font-text);
+	--font-code: var(--font-text);
+	--bg: light-dark(#ffffff, #161616);
+	--fg: light-dark(#000000, #e8e8e8);
+	--muted: light-dark(#404040, #b0b0b0);
+	--link: light-dark(#1a4fbf, #8ab4ff);
+	--rule: light-dark(#000000, #5a5a5a);
+	--mark: light-dark(#fff2a8, #5c5200);
+	/* ASCII frame for code blocks and tables, used as a border-image.
+	   A 3 x 3 grid of character cells holding the real "+", "-" and "|"
+	   glyphs of IBM Plex Mono (outlines converted to paths, OFL 1.1),
+	   each cell one advance wide (600 units = 1ch) and one code line high
+	   (1400 units = 1.4em), with the glyphs on the text baseline.
+	   Pure decoration: nothing is added to the HTML, so the frame is never
+	   copied with the code, stays fluid on small screens, and tables keep
+	   their semantics. */
+	--ascii-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='420' viewBox='0 0 1800 4200'%3E%3Cpath fill='%23595959' d='M262 1013V804H62V736H262V527H338V736H538V804H338V1013ZM1462 1013V804H1262V736H1462V527H1538V736H1738V804H1538V1013ZM262 3813V3604H62V3536H262V3327H338V3536H538V3604H338V3813ZM1462 3813V3604H1262V3536H1462V3327H1538V3536H1738V3604H1538V3813ZM755 813V729H1045V813ZM755 3613V3529H1045V3613ZM265 2613V1715H335V2613ZM1465 2613V1715H1535V2613Z'/%3E%3C/svg%3E");
+	--sep: 1px dashed var(--muted); /* structural separators */
+	--indent: 3ch;
+	--line: 1.3em;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--ascii-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='420' viewBox='0 0 1800 4200'%3E%3Cpath fill='%23a8a8a8' d='M262 1013V804H62V736H262V527H338V736H538V804H338V1013ZM1462 1013V804H1262V736H1462V527H1538V736H1738V804H1538V1013ZM262 3813V3604H62V3536H262V3327H338V3536H538V3604H338V3813ZM1462 3813V3604H1262V3536H1462V3327H1538V3536H1738V3604H1538V3813ZM755 813V729H1045V813ZM755 3613V3529H1045V3613ZM265 2613V1715H335V2613ZM1465 2613V1715H1535V2613Z'/%3E%3C/svg%3E");
+	}
+}
+
+body {
+	font-family: var(--font-text);
+	font-size: 16px;
+	line-height: 1.5;
+	max-width: 72ch;
+	margin: 0 auto;
+	padding: 2rem 1rem 4rem;
+	background-color: var(--bg);
+	color: var(--fg);
+	counter-reset: h2;
+}
+
+a { color: var(--link); }
+a:hover { color: var(--fg); }
+
+p {
+	margin: 0 0 var(--line);
+	hyphens: manual;
+	overflow-wrap: break-word;
+}
+
+mark {
+	background-color: var(--mark);
+	color: inherit;
+	padding: 0 2px;
+}
+
+/* ---------- Site header and menu ---------- */
+header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: var(--line);
+	border-bottom: var(--sep);
+	margin-bottom: calc(2 * var(--line));
+}
+
+header .title {
+	color: var(--fg);
+	font-size: 1.6em;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.menu,
+.nav-links a {
+	color: var(--link);
+	text-decoration: none;
+}
+
+.nav-links a::before { content: '/'; }
+
+.menu-toggle { display: none; }
+
+.hamburger {
+	display: none;
+	cursor: pointer;
+	color: var(--fg);
+}
+
+.nav-links {
+	display: flex;
+	gap: 0 2ch;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Site subtitle: framed like code blocks, centred, narrower than the page */
+.subtitle {
+	margin: 0 6ch calc(2 * var(--line));
+	padding: 0 1ch;
+	border-style: solid;
+	border-width: 1.4em 0.6em;
+	border-width: 1lh 1ch;
+	border-image: var(--ascii-frame) 140 60 round;
+	line-height: 1.4; /* same as code, so the frame cells match */
+	text-align: center;
+}
+
+.subtitle p {
+	margin: 0;
+	color: var(--muted);
+}
+
+/* ---------- RFC front matter ---------- */
+.rfc-front { margin-bottom: calc(2 * var(--line)); }
+
+.rfc-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end; /* last lines aligned: Category facing Series */
+	gap: var(--line) 4ch;
+}
+
+.rfc-header .right { text-align: right; }
+
+h1.rfc-title {
+	text-align: center;
+	font-size: 1.25em;
+	line-height: 1.3;
+	margin: calc(2 * var(--line)) 0;
+}
+
+/* Tags: "#tag" links centred under the title, as in RFCish Notes */
+.tags {
+	margin: 0 0 var(--line);
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.5ch;
+}
+.tags a { text-decoration: none; white-space: nowrap; }
+.tags a:hover { text-decoration: underline; }
+.rfc-front > .post-tags {
+	justify-content: center;
+	margin: calc(-1 * var(--line)) 0 calc(2 * var(--line));
+}
+
+.rfc-front > p,
+.rfc-front > .toc { margin-left: var(--indent); }
+
+/* ---------- Headings: same size as the text, numbered ---------- */
+h1, h2, h3, h4, h5, h6 {
+	font-size: 1em;
+	font-weight: 700;
+	margin: calc(2 * var(--line)) 0 var(--line);
+}
+
+h2 { counter-reset: h3; }
+h3 { counter-reset: h4; }
+h4 { counter-reset: h5; }
+h5 { counter-reset: h6; }
+
+.content h2::before { counter-increment: h2; content: counter(h2) ".  "; white-space: pre; }
+.content h3::before { counter-increment: h3; content: counter(h2) "." counter(h3) ".  "; white-space: pre; }
+.content h4::before { counter-increment: h4; content: counter(h2) "." counter(h3) "." counter(h4) ".  "; white-space: pre; }
+.content h5::before { counter-increment: h5; content: counter(h2) "." counter(h3) "." counter(h4) "." counter(h5) ".  "; white-space: pre; }
+.content h6::before { counter-increment: h6; content: counter(h2) "." counter(h3) "." counter(h4) "." counter(h5) "." counter(h6) ".  "; white-space: pre; }
+
+.content .nocount::before {
+	content: none;
+	counter-increment: none;
+}
+
+/* Section link, shown on hover or keyboard focus (render-heading.html) */
+.pil {
+	margin-left: 1ch;
+	color: var(--muted);
+	font-weight: 400;
+	text-decoration: none;
+	opacity: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover .pil,
+.pil:focus-visible { opacity: 1; }
+
+@media (hover: none) {
+	.pil { opacity: 1; }
+}
+
+/* ---------- Body text: indented by 3 columns ---------- */
+.content > :is(p, ul, ol, dl, table, figure, blockquote, details, aside, pre, .highlight, .ref, .table-wrap) {
+	margin-left: var(--indent);
+}
+
+:is(.content, .index-intro) ul {
+	list-style: none;
+	margin-top: 0;
+	margin-bottom: var(--line);
+	padding: 0;
+}
+
+:is(.content, .index-intro) ul li {
+	padding-left: 4ch;
+	text-indent: -4ch;
+}
+
+:is(.content, .index-intro) ul li::before {
+	content: "*   ";
+	white-space: pre;
+}
+
+:is(.content, .index-intro) ol {
+	margin-top: 0;
+	margin-bottom: var(--line);
+	padding-left: 4ch;
+}
+
+:is(.content, .index-intro) li > :is(ul, ol) { margin-bottom: 0; }
+
+/* A little space between the items of a list, so that a long item, on
+   several lines, does not run into the next one */
+:is(.content, .index-intro) li + li { margin-top: 0.4em; }
+
+/* Quotes: a thin bar in the quiet colour on the left, as in a mail reply */
+blockquote {
+	margin-right: 0;
+	padding-left: 2ch;
+	border: none;
+	border-left: 2px solid var(--muted);
+}
+
+/* Task lists (- [ ] / - [x]): the checkbox becomes "[ ]" or "[x]" */
+:is(.content, .index-intro) ul li:has(> input[type="checkbox"])::before { content: "[ ] "; }
+:is(.content, .index-intro) ul li:has(> input[type="checkbox"]:checked)::before { content: "[x] "; }
+.content ul li > input[type="checkbox"] { display: none; }
+
+/* Alerts and Obsidian callouts (render-blockquote.html): a dashed box with
+   a bold label, like the "Note:" paragraphs of RFCs. */
+.content .note {
+	margin-bottom: var(--line);
+	padding: 0.5em 1.5ch;
+	border: var(--sep);
+}
+
+.content .note > :last-child { margin-bottom: 0; }
+
+.content .note-label { margin-bottom: 0.5em; }
+
+/* Pictogram before the label, in ASCII like the rest of the page: "/!\\"
+   is the plain-text warning sign. Parentheses, so they are not mistaken
+   for the "[+]" / "[-]" of a folded callout. Hidden from screen readers
+   (alternative text ""), since the label says the same. */
+.content .note :is(.note-label, summary) > strong::before {
+	color: var(--muted);
+	font-weight: 400;
+	white-space: pre;
+}
+.content .note-note :is(.note-label, summary) > strong::before { content: "(*) "; content: "(*) " / ""; }
+.content .note-info :is(.note-label, summary) > strong::before { content: "(i) "; content: "(i) " / ""; }
+.content .note-tip :is(.note-label, summary) > strong::before, .content .note-hint :is(.note-label, summary) > strong::before { content: "(+) "; content: "(+) " / ""; }
+.content .note-important :is(.note-label, summary) > strong::before { content: "(!) "; content: "(!) " / ""; }
+.content .note-warning :is(.note-label, summary) > strong::before, .content .note-caution :is(.note-label, summary) > strong::before, .content .note-attention :is(.note-label, summary) > strong::before { content: "/!\\ "; content: "/!\\ " / ""; }
+.content .note-danger :is(.note-label, summary) > strong::before, .content .note-error :is(.note-label, summary) > strong::before { content: "/!!\\ "; content: "/!!\\ " / ""; }
+.content .note-question :is(.note-label, summary) > strong::before, .content .note-help :is(.note-label, summary) > strong::before, .content .note-faq :is(.note-label, summary) > strong::before { content: "(?) "; content: "(?) " / ""; }
+.content .note-example :is(.note-label, summary) > strong::before { content: "(>) "; content: "(>) " / ""; }
+.content .note-abstract :is(.note-label, summary) > strong::before, .content .note-summary :is(.note-label, summary) > strong::before, .content .note-tldr :is(.note-label, summary) > strong::before { content: "(=) "; content: "(=) " / ""; }
+.content .note-todo :is(.note-label, summary) > strong::before { content: "( ) "; content: "( ) " / ""; }
+.content .note-success :is(.note-label, summary) > strong::before, .content .note-check :is(.note-label, summary) > strong::before, .content .note-done :is(.note-label, summary) > strong::before { content: "(v) "; content: "(v) " / ""; }
+.content .note-failure :is(.note-label, summary) > strong::before, .content .note-fail :is(.note-label, summary) > strong::before, .content .note-missing :is(.note-label, summary) > strong::before { content: "(x) "; content: "(x) " / ""; }
+.content .note-bug :is(.note-label, summary) > strong::before { content: "(#) "; content: "(#) " / ""; }
+.content .note-quote :is(.note-label, summary) > strong::before, .content .note-cite :is(.note-label, summary) > strong::before { content: "(\") "; content: "(\") " / ""; }
+
+.content details.note > summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.content details.note > summary::-webkit-details-marker { display: none; }
+
+.content details.note > summary::before { content: "[+] "; white-space: pre; }
+.content details.note[open] > summary::before { content: "[-] "; }
+.content details.note[open] > summary { margin-bottom: 0.5em; }
+
+.content :is(.note-warning, .note-caution, .note-danger, .note-important) {
+	border-style: solid;
+	border-color: var(--fg);
+}
+
+/* References (reference shortcode) */
+.ref {
+	display: grid;
+	grid-template-columns: 11ch minmax(0, 1fr);
+	gap: 0 1ch;
+	margin-bottom: var(--line);
+}
+
+/* ---------- Code ---------- */
+pre,
+code,
+kbd {
+	font-family: var(--font-code);
+	font-size: 1em;
+}
+
+/* Code blocks: drawn in an ASCII frame, one character wide and one line
+   high (1ch x 1lh), like artwork in a plain-text RFC.
+   The indentation is carried by the container (.highlight, figure, list
+   item...), never by the pre itself, so every block lines up with the text. */
+pre {
+	margin: 0 0 var(--line);
+	padding: 0 1ch;
+	border-style: solid;
+	border-width: 1.4em 0.6em; /* fallback for browsers without lh */
+	border-width: 1lh 1ch;
+	border-image: var(--ascii-frame) 140 60 round;
+	background: none;
+	color: var(--fg);
+	line-height: 1.4;
+	overflow-x: auto;
+	/* Room under the last line for the horizontal scrollbar: overlay
+	   scrollbars (Firefox on Linux, macOS, phones) are drawn over the
+	   content and would hide it. The same room above the first line keeps
+	   the code centred in its frame. A thin bar in the muted colour. */
+	padding-top: 0.8em;
+	padding-bottom: 0.8em;
+	scrollbar-width: thin;
+	scrollbar-color: var(--muted) transparent;
+	tab-size: 4;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+:is(p, li, td, th) > code::before,
+:is(p, li, td, th) > code::after { content: "'"; }
+
+/* Code in the text: muted, like side notes, so it stands out from the prose.
+   Inside a link it keeps the link colour. */
+:not(pre) > code { color: var(--muted); }
+a > code,
+a:hover > code { color: inherit; }
+
+kbd {
+	border: 1px solid var(--rule);
+	padding: 0 0.5ch;
+}
+
+/* ---------- Figures (render-image / render-codeblock) ---------- */
+.content { counter-reset: figure; }
+
+.content figure {
+	margin-right: 0;
+	margin-bottom: var(--line);
+	text-align: center;
+}
+
+.content figure pre { text-align: left; }
+
+.highlight { margin-bottom: var(--line); }
+.highlight pre { margin-bottom: 0; }
+
+/* Line numbers (linenos=true): Chroma nests two pre in a table;
+   the frame goes on the wrapper, not on each pre. */
+.highlight > div.chroma {
+	padding: 0.8em 1ch;
+	border-style: solid;
+	border-width: 1.4em 0.6em;
+	border-width: 1lh 1ch;
+	border-image: var(--ascii-frame) 140 60 round;
+	line-height: 1.4;
+	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--muted) transparent;
+}
+
+.highlight > div.chroma pre {
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	overflow: visible;
+}
+
+.chroma .lntd:first-child { padding-right: 2ch; }
+
+/* List items use a negative text-indent for the "*" marker; blocks inside
+   them must not inherit it, or their first line is shifted left. */
+.content li :is(pre, .highlight, figure, table, .table-wrap) { text-indent: 0; }
+
+.content figure img {
+	max-width: 100%;
+	height: auto;
+}
+
+.content figure.photo img { border: 1px solid var(--rule); }
+
+/* Caption close to its figure, a little smaller and in italics */
+.content figure > :is(.highlight, pre, img, a, .zoom) { margin-bottom: 0; }
+.content figcaption {
+	margin-top: 0.4em;
+	font-size: 0.875em;
+	font-style: italic;
+}
+
+.content figcaption::before {
+	counter-increment: figure;
+	content: var(--label-figure, "Figure") " " counter(figure) var(--label-colon, ":") " ";
+}
+
+@media (prefers-color-scheme: dark) {
+	.content figure.diagram img,
+	.zoom.diagram img { filter: invert(1); }
+	.content figure.photo img,
+	.zoom.photo img { filter: brightness(0.85); }
+}
+
+/* ---------- Tables ---------- */
+/* ASCII grid: each cell draws its top and left edges with the same
+   border-image, so every crossing gets a "+"; the last column adds the
+   right edge and the last row the bottom edge.
+     +-----------+-------------------+
+     | Result    | Meaning           |
+     +-----------+-------------------+ */
+table {
+	border-collapse: separate;
+	border-spacing: 0;
+	font: inherit;
+}
+
+th, td {
+	padding: 0 1ch;
+	line-height: 1.4; /* same line height as code, so the frame cells match */
+	border-style: solid;
+	border-width: 1.4em 0 0 0.6em;
+	border-width: 1lh 0 0 1ch;
+	border-image: var(--ascii-frame) 140 60 round;
+	text-align: left;
+	vertical-align: top;
+}
+
+tr > :last-child { border-right-width: 1ch; }
+
+/* A long word or identifier (code, URL) in the last column breaks inside
+   its cell instead of pushing the table past the text width. Only the last
+   column: the first one usually holds short names that should stay whole. */
+td:last-child { overflow-wrap: anywhere; }
+
+table > :last-child > tr:last-child > * {
+	border-bottom-width: 1.4em;
+	border-bottom-width: 1lh;
+}
+
+/* ---------- Table of contents with leaders ---------- */
+/* Dotted leader, as in the tables of contents of RFCs: real "." of the
+   text font, cut at the end of the line. The line is a whole number of
+   characters wide (round), so the dots fall on the character grid of the
+   title and none is cut in half. */
+.lead {
+	overflow: hidden;
+	white-space: nowrap;
+	color: var(--muted);
+}
+
+.lead::before { content: "............................................................................................................................................................................................................................................................................................................"; }
+
+.toc a {
+	display: flex;
+	box-sizing: border-box; /* the indent of sub-sections stays inside */
+	width: 100%;
+	width: round(down, 100%, 1ch);
+	align-items: last baseline; /* leader and "§" on the last line of a long title */
+	color: var(--fg);
+	text-decoration: none;
+}
+
+.toc a:hover .t {
+	color: var(--link);
+	text-decoration: underline;
+}
+
+.toc .t {
+	flex: 0 1 auto;
+	white-space: pre-wrap;
+}
+
+.toc .lead {
+	flex: 1 1 0;
+	min-width: 2ch;
+	margin: 0 1ch;
+}
+
+.toc .s {
+	flex: none;
+	color: var(--muted);
+}
+
+.toc .l3 { padding-left: 2ch; }
+.toc .l4 { padding-left: 4ch; }
+.toc .l5 { padding-left: 6ch; }
+.toc .l6 { padding-left: 8ch; }
+
+/* Space below, for what follows when it is not a heading (a callout) */
+.toc { margin-bottom: var(--line); }
+
+/* ---------- Index (home) and lists ---------- */
+.index-intro { margin-left: var(--indent); }
+
+/* One note per line: title, dotted leader, date. Same list on every page. */
+h1.list-title { margin: 0 0 calc(2 * var(--line)); }
+
+.rfc-index {
+	list-style: none;
+	margin: 0 0 var(--line);
+	padding: 0;
+}
+
+.rfc-index .entry { margin-bottom: var(--line); }
+
+/* Tags under the title, in a quieter colour, as in RFCish Notes */
+.rfc-index .tags { margin: 0.25em 0 0; }
+.rfc-index .tags a { color: var(--muted); }
+.rfc-index .tags a:hover { color: var(--link); }
+
+.rfc-index .head {
+	display: flex;
+	align-items: baseline;
+	width: 100%;
+	width: round(down, 100%, 1ch); /* dotted leader on the character grid */
+}
+
+/* A title too long for the line is cut and runs into the dots, as in
+   RFCish Notes: the line, the leader and the date are whole numbers of
+   characters wide, so the cut falls between two characters. The full
+   title is in its tooltip. */
+.rfc-index .title {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	font-weight: 700;
+}
+
+.rfc-index .lead {
+	flex: 1 1 0;
+	min-width: 4ch;
+	margin: 0 1ch;
+}
+
+.rfc-index time {
+	flex: none;
+	color: var(--muted);
+}
+
+.rfc-index .meta { color: var(--fg); }
+.rfc-index .meta .k { color: var(--muted); }
+
+.rfc-index a,
+.article-list a { text-decoration: none; }
+
+.rfc-index a:hover,
+.article-list a:hover { text-decoration: underline; }
+
+/* ---------- Image zoom, without JavaScript (render-image.html) ---------- */
+.zoom-in { cursor: zoom-in; }
+
+.zoom { display: none; }
+
+.zoom:target {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--line);
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	padding: 2rem 1rem;
+	box-sizing: border-box;
+	background: light-dark(rgb(255 255 255 / 0.96), rgb(22 22 22 / 0.96));
+}
+
+.zoom img {
+	position: relative;
+	max-width: 100%;
+	max-height: calc(100% - 3 * var(--line));
+	object-fit: contain;
+	pointer-events: none; /* clicks go through to the close link */
+}
+
+.zoom.photo img { border: 1px solid var(--rule); }
+
+/* The close link covers the whole overlay; its label sits top right. */
+.zoom-close {
+	position: absolute;
+	inset: 0;
+	cursor: zoom-out;
+	text-decoration: none;
+}
+
+.zoom-close span {
+	position: absolute;
+	top: 0.75rem;
+	right: 1rem;
+}
+
+.zoom-orig {
+	position: relative;
+	color: var(--muted);
+}
+
+/* ---------- Wide tables scroll in place ---------- */
+.table-wrap {
+	overflow-x: auto;
+	margin-bottom: var(--line);
+}
+
+.table-wrap table {
+	margin: 0;
+	/* Every table spans the text width, whatever its number of columns,
+	   so that successive tables line up */
+	width: 100%;
+}
+
+.article-list {
+	padding: 0;
+	margin: var(--line) 0;
+}
+
+.article-list li {
+	display: flex;
+	list-style: none;
+}
+
+.article-list .divider {
+	flex-grow: 1;
+	margin: 0 1ch 0.35em;
+	border-bottom: var(--sep);
+}
+
+ul.pagination {
+	display: flex;
+	justify-content: center;
+	gap: 0 2ch;
+	list-style: none;
+	padding: 0;
+	margin-top: calc(3 * var(--line));
+}
+
+a.page-link { padding: 0.2rem; }
+
+footer {
+	margin-top: calc(3 * var(--line));
+	padding-top: var(--line);
+	border-top: var(--sep);
+	text-align: center;
+	color: var(--muted);
+}
+
+/* Footnotes: a titled section (single.html adds the heading), the list
+   indented like the body text */
+.footnotes { margin-top: calc(2 * var(--line)); }
+
+.footnotes > hr { display: none; }
+
+.footnotes ol {
+	margin: 0 0 var(--line) var(--indent);
+	padding-left: 4ch;
+}
+
+.footnotes li { margin-bottom: 0.5em; }
+
+.footnotes li > p { margin: 0; }
+
+.footnote-backref { text-decoration: none; }
+
+/* ---------- Margin notes and side notes (from tufte-css) ---------- */
+.margin-toggle { display: none; }
+
+/* Smaller than the body text, as notes in a margin. Widths are in the
+   note's own ch (14px), so 30ch / -34ch keep the old 26ch / -30ch
+   column of body ch (16px). */
+.sidenote,
+.marginnote {
+	float: right;
+	clear: right;
+	width: 30ch;
+	margin-right: -34ch;
+	font-size: 0.875em;
+	line-height: 1.45;
+	color: var(--muted);
+	vertical-align: baseline;
+	position: relative;
+}
+
+label.sidenote-number,
+label.marginnote-ind {
+	display: inline;
+	position: relative;
+	top: -0.4em;
+	font-size: 80%;
+	user-select: none;
+}
+
+@media (max-width: 1300px) {
+	.sidenote,
+	.marginnote { display: none; }
+
+	label.sidenote-number,
+	label.marginnote-ind { cursor: pointer; }
+
+	.margin-toggle:checked + .sidenote,
+	.margin-toggle:checked + .marginnote {
+		display: block;
+		float: left;
+		clear: both;
+		width: 100%;
+		margin: var(--line) 0;
+		padding-left: var(--indent);
+		box-sizing: border-box;
+	}
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+	body {
+		font-size: 15px;
+		padding: 1.25rem 0.75rem 3rem;
+	}
+
+	:root { --indent: 2ch; }
+
+	header .title { font-size: 1.35em; }
+
+	.subtitle { margin-left: 0; margin-right: 0; }
+
+	header { position: relative; }
+
+	.hamburger { display: block; }
+
+	.nav-links {
+		display: none;
+		flex-direction: column;
+		position: absolute;
+		top: 100%;
+		right: 0;
+		z-index: 10;
+		background: var(--bg);
+		border: 1px solid var(--rule);
+		padding: 0.5em 1ch;
+	}
+
+	.menu-toggle:checked ~ .nav-links { display: flex; }
+
+	/* Header block: the right column goes under the left one */
+	.rfc-header { flex-direction: column; align-items: stretch; gap: var(--line); }
+	.rfc-header .right { text-align: left; }
+
+	/* Table of contents: no leaders, hanging indent */
+	.toc .lead,
+	.toc .s { display: none; }
+	.toc a { display: block; padding-left: 5ch; text-indent: -5ch; }
+	.toc .l3 { padding-left: 8ch; text-indent: -6ch; }
+	.toc .l4 { padding-left: 11ch; text-indent: -8ch; }
+	.toc .l5 { padding-left: 14ch; text-indent: -10ch; }
+	.toc .l6 { padding-left: 17ch; text-indent: -12ch; }
+
+	/* References: label on its own line */
+	.ref { display: block; }
+	.ref > span:first-child { display: block; }
+	.ref > span:last-child { display: block; padding-left: 2ch; }
+
+	/* Zoom: image at its natural size, panned with the finger */
+	.zoom:target {
+		display: block;
+		overflow: auto;
+		padding: 3rem 0.75rem 1rem;
+	}
+	.zoom img {
+		max-width: none;
+		max-height: none;
+	}
+	.zoom-close span { position: fixed; }
+	.zoom-orig {
+		display: block;
+		margin-top: var(--line);
+	}
+
+	/* Index: date under the title, no leaders */
+	.rfc-index .head { flex-wrap: wrap; }
+	.rfc-index .title { white-space: normal; }
+	.rfc-index .lead { display: none; }
+	.rfc-index time { flex-basis: 100%; }
+
+	.article-list li { display: block; margin-bottom: 0.5em; }
+	.article-list li a { display: block; }
+	.article-list .divider { display: none; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+	@page { margin: 2cm; }
+
+	body { max-width: none; padding: 0; font-size: 11pt; }
+
+	.nav-links, .hamburger, .pil, .pagination, .theme-info, .zoom { display: none; }
+
+	a { color: inherit; text-decoration: none; }
+
+	h2, h3, h4, h5, h6 { break-after: avoid; }
+	figure, pre, table { break-inside: avoid; }
+}

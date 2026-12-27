@@ -1,0 +1,52 @@
+{{- /*
+  Small server-side highlighter for pipe query languages that Chroma does
+  not know: KQL (Microsoft Sentinel), SOL (Sekoia) and Splunk SPL.
+
+  Called from the code block render hook with (dict "code" .Inner "lang" .Type).
+  The code is cut into tokens with one regular expression that matches every
+  character; each token is classified and wrapped with the same CSS classes
+  as Chroma (k, kc, nf, na, s, c1, m, o), so the theme's syntax colours apply and the
+  HTML has the same structure as the other code blocks. No JavaScript.
+*/ -}}
+{{- $re := `//[^\n]*|@'[^']*'|@"[^"]*"|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|[A-Za-z_][A-Za-z0-9_.$-]*~?|\d+(?:\.\d+)?[a-z]*|==|!=|=~|!~|>=|<=|[|=<>!+*/%]|\n|[ \t]+|.` -}}
+{{- $keywords := slice
+  "events" "where" "extend" "project" "select" "aggregate" "summarize" "order" "sort" "by" "asc" "desc"
+  "limit" "take" "top" "join" "kind" "on" "let" "distinct" "union" "render" "lookup" "parse" "mv-expand"
+  "and" "or" "not" "in" "in~" "has" "has_any" "has_all" "contains" "contains~" "startswith" "startswith~"
+  "endswith" "endswith~" "matches" "regex" "between" "inner" "leftanti" "leftouter" "rightouter"
+  "search" "stats" "table" "eval" "bin" "transaction" "rex" "dedup" "as" "convert" "fields" "rename"
+  "head" "tail" "span" "maxspan" "inputlookup" "timechart" "chart" "fillnull" "mvexpand" "field"
+-}}
+{{- $constants := slice "true" "false" "null" -}}
+{{- $tokens := findRE $re .code -}}
+{{- $html := "" -}}
+{{- range $i, $t := $tokens -}}
+  {{- $class := "" -}}
+  {{- $low := lower $t -}}
+  {{- $next := "" -}}
+  {{- if lt (add $i 1) (len $tokens) }}{{ $next = index $tokens (add $i 1) }}{{ end -}}
+  {{- if hasPrefix $t "//" -}}{{- $class = "c1" -}}
+  {{- else if or (hasPrefix $t "'") (hasPrefix $t "\"") (hasPrefix $t "@'") (hasPrefix $t "@\"") -}}{{- $class = "s" -}}
+  {{- else if findRE `^\d` $t -}}{{- $class = "m" -}}
+  {{- else if findRE `^[A-Za-z_]` $t -}}
+    {{- if eq $next "(" -}}{{- $class = "nf" -}}
+    {{- else if in $keywords $low -}}{{- $class = "k" -}}
+    {{- else if in $constants $low -}}{{- $class = "kc" -}}
+    {{- else if in $t "." -}}{{- $class = "na" -}}{{- /* dotted field: action.properties.X */ -}}
+    {{- end -}}
+  {{- else if findRE `^(==|!=|=~|!~|>=|<=|[|=<>!+*/%])$` $t -}}{{- $class = "o" -}}
+  {{- end -}}
+  {{- if eq $t "\n" -}}
+    {{- $html = printf "%s\n" $html -}}
+  {{- else if $class -}}
+    {{- $html = printf "%s<span class=\"%s\">%s</span>" $html $class (htmlEscape $t) -}}
+  {{- else -}}
+    {{- $html = printf "%s%s" $html (htmlEscape $t) -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines := split (strings.TrimRight "\n" $html) "\n" -}}
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-{{ .lang }}" data-lang="{{ .lang }}">
+{{- range $lines -}}<span class="line"><span class="cl">{{ . | safeHTML }}
+</span></span>{{- end -}}
+</code></pre></div>
+{{- /**/ -}}

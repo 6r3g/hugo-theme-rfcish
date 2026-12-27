@@ -1,0 +1,52 @@
+# RFCish: interface strings, English.
+# Labels that end with a colon include it, so that each language can apply
+# its own punctuation (French puts a space before the colon).
+
+# Note header block and sections
+category = "Category:"
+series = "Series:"
+status = "Status:"
+none = "Null"
+abstract = "Abstract"
+statusOfThisMemo = "Status of This Memo"
+copyrightNotice = "Copyright Notice"
+footnotes = "Footnotes"
+tableOfContents = "Table of Contents"
+statusDefault = "This document is a personal note published for informational purposes. It is not a standard."
+# Go layout for the month and year; Hugo translates the month names
+dateMonthYear = "January 2006"
+statusPublished = "published"
+statusDraft = "draft"
+alsoIn = "Also in:"
+
+# Figures and links
+figure = "Figure"
+colon = ":"
+sectionLink = "Link to this section"
+zoomImage = "Enlarge the image"
+close = "close"
+originalImage = "Open the original file"
+
+# Site
+menu = "Menu"
+poweredBy = "Powered by"
+with = "with"
+
+# Callouts and alerts
+alert_note = "Note"
+alert_info = "Info"
+alert_tip = "Tip"
+alert_hint = "Tip"
+alert_important = "Important"
+alert_warning = "Warning"
+alert_caution = "Caution"
+alert_danger = "Danger"
+alert_example = "Example"
+alert_question = "Question"
+alert_todo = "To do"
+alert_abstract = "Summary"
+alert_summary = "Summary"
+alert_quote = "Quote"
+alert_bug = "Bug"
+alert_success = "Success"
+alert_failure = "Failure"

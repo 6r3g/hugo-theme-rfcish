@@ -1,0 +1,52 @@
+# RFCish : textes de l'interface, français.
+# Les libellés suivis de deux-points les incluent, avec l'espace qui les
+# précède en français (espace insécable).
+
+# Bloc d'en-tête et sections d'une note
+category = "Catégorie :"
+series = "Série :"
+status = "Statut :"
+none = "Null"
+abstract = "Résumé"
+statusOfThisMemo = "Statut de ce document"
+copyrightNotice = "Droits d’auteur"
+footnotes = "Notes de bas de page"
+tableOfContents = "Table des matières"
+statusDefault = "Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme."
+# Format Go du mois et de l'année ; Hugo traduit le nom des mois
+dateMonthYear = "January 2006"
+statusPublished = "publié"
+statusDraft = "brouillon"
+alsoIn = "Aussi en :"
+
+# Figures et liens
+figure = "Figure"
+colon = " :"
+sectionLink = "Lien vers cette section"
+zoomImage = "Agrandir l’image"
+close = "fermer"
+originalImage = "Ouvrir le fichier original"
+
+# Site
+menu = "Menu"
+poweredBy = "Propulsé par"
+with = "avec"
+
+# Encadrés (callouts) et alertes
+alert_note = "Note"
+alert_info = "Info"
+alert_tip = "Astuce"
+alert_hint = "Astuce"
+alert_important = "Important"
+alert_warning = "Attention"
+alert_caution = "Prudence"
+alert_danger = "Danger"
+alert_example = "Exemple"
+alert_question = "Question"
+alert_todo = "À faire"
+alert_abstract = "Résumé"
+alert_summary = "Résumé"
+alert_quote = "Citation"
+alert_bug = "Bogue"
+alert_success = "Réussite"
+alert_failure = "Échec"

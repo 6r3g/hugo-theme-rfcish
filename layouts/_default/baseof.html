@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}">
+<html lang="{{ or site.Language.Locale site.Language.Lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
 {{ partial "html-meta.html" . -}}
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-<link rel="stylesheet" type="text/css" href="{{ "/css/main.css" | relURL }}" /> 
+{{- /* The regular face is needed on every page: fetch it with the CSS */}}
+<link rel="preload" href="{{ "/fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Fingerprinted: a changed stylesheet gets a new name, so browsers
+  never keep an old one in their cache */}}
+{{- $css := resources.Get "css/main.css" }}
+{{- if hugo.IsProduction }}{{ $css = $css | minify }}{{ end }}
+{{- $css = $css | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <!-- https://bwiggs.com/posts/2021-08-03-hugo-syntax-highlight-dark-light/ -->
 <style type="text/css" media="screen">
   @media (prefers-color-scheme: dark) { 
@@ -14,6 +21,11 @@
   @media (prefers-color-scheme: light) { 
     {{ partial "css/syntax-light.css" . | safeCSS }} 
   }
+</style>
+<style>
+  /* Translated labels used by CSS generated content (figure captions) */
+  {{- $clean := `["\\<>]` }}
+  {{ printf `:root { --label-figure: "%s"; --label-colon: "%s"; }` (replaceRE $clean "" (T "figure")) (replaceRE $clean "" (T "colon")) | safeCSS }}
 </style>
 {{ with .Site.Params.favicon -}}
 <link rel="icon" href="{{ . }}" type="image/x-icon" />
@@ -43,7 +55,7 @@
   <!-- hamburger test -->
   <nav>
   <input type="checkbox" id="menu-toggle" class="menu-toggle">
-  <label for="menu-toggle" class="hamburger">☰</label>
+  <label for="menu-toggle" class="hamburger" aria-label="{{ T "menu" }}">☰</label>
   <ul class="nav-links">
   {{- range .Site.Menus.main -}}
    <li><a class="menu" href="{{ .URL }}">{{ .Name }}</a></li>
@@ -71,14 +83,8 @@
       <br>
       {{- if .Site.Params.ShowThemeInfo -}}
       <span class="theme-info">
-        Powered by <a href="https://gohugo.io/">Hugo</a> with <a href="https://github.com/6r3g/hugo-theme-RFCish">RFCish</a> 
-{{/*          {{ if .IsTranslated }}
-        , content sometimes available in </span>
-        {{ i18n "translation" }}
-          {{ range .Translations }}
-            <span><a href="{{ .RelPermalink }}">{{ default .Lang .Language.LanguageName }}</a>.</span>
-          {{ end }}
-        {{ end }}  */}}
+        {{ T "poweredBy" }} <a href="https://gohugo.io/">Hugo</a> {{ T "with" }} <a href="https://github.com/6r3g/hugo-theme-rfcish">RFCish</a>
+      </span>
       {{- end -}}
       {{- if .Site.Copyright -}} 
       <span class="copyright">{{ .Site.Copyright | markdownify }} </span> 

@@ -1,0 +1,23 @@
+{{- /*
+  Code blocks. With a title they become a numbered figure, like RFC artwork:
+    ```dns {title="TXT record for selector s2026"}
+*/ -}}
+{{- $code := "" -}}
+{{- if in (slice "kql" "kusto" "sol" "spl" "splunk" "splunk-spl") (lower .Type) -}}
+  {{- /* Chroma has no lexer for these pipe query languages */ -}}
+  {{- $code = partial "highlight-pipe.html" (dict "code" .Inner "lang" (lower .Type)) -}}
+{{- else if and (in (slice "sh" "bash" "shell" "zsh" "console") (lower .Type)) (not .Options) -}}
+  {{- /* Chroma leaves commands and options plain; options such as
+    linenos or hl_lines still go to Chroma */ -}}
+  {{- $code = partial "highlight-shell.html" (dict "code" .Inner "lang" (lower .Type)) -}}
+{{- else -}}
+  {{- $code = transform.Highlight .Inner .Type .Options -}}
+{{- end -}}
+{{- with .Attributes.title -}}
+<figure class="code">
+{{ $code | safeHTML }}
+<figcaption>{{ . }}</figcaption>
+</figure>
+{{- else -}}
+{{ $code | safeHTML }}
+{{- end -}}

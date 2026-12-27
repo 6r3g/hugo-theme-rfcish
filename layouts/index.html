@@ -1,11 +1,8 @@
 {{ define "main" -}}
-<div>
-  {{ .Content -}}
-</div>
-<ul class="article-list">
-  {{ range (.Paginate ( where .Site.RegularPages "Section" "in" site.Params.mainSections )).Pages -}}
-  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="divider"></span> <span class="pubdate">{{ .Date.Format "2006-01-02" }}</span></li>
-  {{ end -}}
-</ul>
+{{- with .Content }}
+<div class="index-intro">{{ . }}</div>
+{{- end }}
+{{- $pages := partial "rfc-posts.html" . }}
+{{ partial "rfc-index.html" (.Paginate $pages).Pages }}
 {{ template "_internal/pagination.html" . -}}
 {{ end -}}

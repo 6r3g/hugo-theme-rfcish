@@ -1,0 +1,28 @@
+{{- /*
+  Table of contents with leaders, numbered like the CSS counters on headings:
+    1.  Introduction ------------------- §
+  Built from .Fragments (Hugo >= 0.111). Headings marked {.nocount} in Markdown
+  are not known here and would shift the numbering: avoid them inside the body.
+*/ -}}
+{{- $flat := partial "rfc-flatten-headings.html" .Fragments.Headings -}}
+{{- with $flat -}}
+<h2 class="nocount" id="toc">{{ T "tableOfContents" }}</h2>
+<nav class="toc" aria-label="{{ T "tableOfContents" }}">
+{{- $c := slice 0 0 0 0 0 -}}
+{{- range $h := . -}}
+  {{- $i := sub $h.level 2 -}}
+  {{- $new := slice -}}
+  {{- range $j, $v := $c -}}
+    {{- if lt $j $i -}}{{- $new = $new | append $v -}}
+    {{- else if eq $j $i -}}{{- $new = $new | append (add $v 1) -}}
+    {{- else -}}{{- $new = $new | append 0 -}}{{- end -}}
+  {{- end -}}
+  {{- $c = $new -}}
+  {{- $num := delimit (first (add $i 1) $c) "." }}
+<a class="l{{ $h.level }}" href="#{{ $h.id }}"><span class="t">{{ $num }}.  {{ $h.title | safeHTML }}</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+{{- end }}
+{{- if strings.Contains $.Content `role="doc-endnotes"` }}
+<a href="#footnotes"><span class="t">{{ T "footnotes" }}</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+{{- end }}
+</nav>
+{{- end -}}

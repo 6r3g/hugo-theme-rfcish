@@ -1,0 +1,5 @@
+{{- /* Headings keep their CSS counters and get a "§" self-link shown on hover. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+{{- range $k, $v := .Attributes }}{{ if ne $k "id" }}{{ printf " %s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}{{ end -}}
+>{{ .Text }}<a class="pil" href="#{{ .Anchor }}" aria-label="{{ T "sectionLink" }}">§</a></h{{ .Level }}>
+{{- /* trailing newline intentionally omitted */ -}}

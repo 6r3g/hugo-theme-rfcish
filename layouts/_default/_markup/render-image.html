@@ -1,3 +1,119 @@
-<p class="body">
-    <img src="/img/{{ .Destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }} title="{{ . }}" loading="lazy" {{ end }} />
-</p>
+{{- /*
+  Images. A standalone image becomes a numbered figure ("Figure N: <title>"),
+  which needs in the site config:
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
+  Source lookup, in order:
+    1. a resource of the page bundle (image next to index.md);
+    2. a shared image folder "img": any link whose path contains img/ is read
+       from there, whatever comes before it, so all these work:
+         ![](x.png)   ![](img/x.png)   ![](../../static/img/x.png)
+       The file is taken from assets/img, or else from static/img. A missing
+       file is reported as a warning at build time;
+    3. any other absolute path or URL, as is.
+  Weight and layout:
+    - Images Hugo can process (page bundle or assets/img; PNG, JPEG, WebP,
+      TIFF, BMP) are converted to WebP and, when wider than
+      params.imageMaxWidth (default 1440), resized to that width. The
+      zoom overlay and its "original" link keep the untouched file.
+    - static/img files are published as they are, but their width and
+      height are read at build time, like those of processed images, so
+      the browser reserves their space and the text does not jump while
+      they load. SVG and GIF files are never processed.
+  SVG files, or any image whose link ends with #diagram, are treated as
+  black-on-transparent diagrams and inverted in dark mode. Other images are photos.
+
+  Click to zoom without JavaScript: the figure links to a full-screen
+  overlay (#zoom-N) shown with :target; clicking anywhere on the overlay goes
+  back to the figure (#fig-N), which closes it.
+*/ -}}
+{{- /* Obsidian size syntax in the alt text: ![Alt|300](x.png) or ![Alt|300x200](x.png) */ -}}
+{{- $alt := .PlainText -}}
+{{- $width := "" -}}
+{{- with findRESubmatch `^(.*?)\s*\|\s*(\d+)(?:x\d+)?$` $alt 1 -}}
+  {{- $alt = index (index . 0) 1 -}}
+  {{- $width = index (index . 0) 2 -}}
+{{- end -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- $res := false -}}
+{{- $static := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $src = $u.Path -}}
+  {{- $res = .PageInner.Resources.Get $u.Path -}}
+  {{- if $res -}}
+    {{- $src = $res.RelPermalink -}}
+  {{- else -}}
+    {{- /* Path inside the shared img folder */ -}}
+    {{- $rel := "" -}}
+    {{- with findRESubmatch `(?:^|/)img/(.+)$` $u.Path 1 -}}
+      {{- $rel = index (index . 0) 1 -}}
+    {{- else -}}
+      {{- if not (strings.HasPrefix $u.Path "/") -}}{{- $rel = $u.Path -}}{{- end -}}
+    {{- end -}}
+    {{- with $rel -}}
+      {{- $res = resources.Get (printf "img/%s" .) -}}
+      {{- if $res -}}
+        {{- $src = $res.RelPermalink -}}
+      {{- else -}}
+        {{- $src = relURL (printf "img/%s" .) -}}
+        {{- if fileExists (printf "static/img/%s" .) -}}
+          {{- $static = printf "static/img/%s" . -}}
+        {{- else -}}
+          {{- warnf "%s: image %q not found in assets/img or static/img" $.Page.String . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $kind := "photo" -}}
+{{- if or (strings.HasSuffix (lower $u.Path) ".svg") (eq $u.Fragment "diagram") -}}{{- $kind = "diagram" -}}{{- end -}}
+{{- /* Original file (zoom, "original" link) and the lighter file shown in the page */ -}}
+{{- $orig := $src -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if $res -}}
+  {{- if and (eq $res.ResourceType "image") (in (slice "png" "jpg" "jpeg" "webp" "tif" "tiff" "bmp") (lower (strings.TrimPrefix "." (path.Ext $res.Name)))) -}}
+    {{- $max := int (site.Params.imageMaxWidth | default 1440) -}}
+    {{- $img := $res -}}
+    {{- if gt $res.Width $max -}}
+      {{- $img = $res.Process (printf "resize %dx webp" $max) -}}
+    {{- else -}}
+      {{- $img = $res.Process "webp" -}}
+    {{- end -}}
+    {{- $src = $img.RelPermalink -}}
+    {{- $w = $img.Width -}}
+    {{- $h = $img.Height -}}
+  {{- end -}}
+{{- else if and $static (in (slice "png" "jpg" "jpeg" "gif" "webp") (lower (strings.TrimPrefix "." (path.Ext $static)))) -}}
+  {{- /* static/img: read the dimensions of the file at build time */ -}}
+  {{- with images.Config $static -}}
+    {{- $w = .Width -}}
+    {{- $h = .Height -}}
+  {{- end -}}
+{{- end -}}
+{{- $size := "" -}}
+{{- if and $width $w -}}
+  {{- /* Obsidian width: keep the ratio so the height is known too */ -}}
+  {{- $size = printf " width=\"%s\" height=\"%d\"" $width (div (mul (int $width) $h) $w) -}}
+{{- else if $width -}}
+  {{- $size = printf " width=\"%s\"" $width -}}
+{{- else if $w -}}
+  {{- $size = printf " width=\"%d\" height=\"%d\"" $w $h -}}
+{{- end -}}
+{{- if .IsBlock -}}
+{{- $n := .Ordinal -}}
+<figure class="{{ $kind }}" id="fig-{{ $n }}">
+<a class="zoom-in" href="#zoom-{{ $n }}" aria-label="{{ T "zoomImage" }}"><img src="{{ $src }}" alt="{{ $alt }}"{{ $size | safeHTMLAttr }} loading="lazy" decoding="async"></a>
+{{- with .Title }}
+<figcaption>{{ . }}</figcaption>
+{{- end }}
+</figure>
+<div class="zoom {{ $kind }}" id="zoom-{{ $n }}" role="dialog" aria-label="{{ .Title | default $alt }}">
+<a class="zoom-close" href="#fig-{{ $n }}"><span>[{{ T "close" }}]</span></a>
+<img src="{{ $orig }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+<a class="zoom-orig" href="{{ $orig }}">{{ T "originalImage" }}</a>
+</div>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ $alt }}"{{ $size | safeHTMLAttr }} loading="lazy" decoding="async">
+{{- end -}}

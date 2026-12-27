@@ -1,7 +1,7 @@
 baseURL = "/"
-languageCode = "en"
+locale = "en-US"
 theme = 'hugo-theme-rfcish'
-Copyright = "&copy; 2025 "
+Copyright = "&copy; 2026 "
 enableEmoji = true
 DefaultContentLanguage = "en"
 
@@ -9,23 +9,28 @@ DefaultContentLanguage = "en"
 author = "Author"
 description = "Clean and simple blog"
 favicon = "/img/favicon.ico"
-mainSections = "posts" # Only list posts on home
+# Home lists the posts at the root of content/; add sections to list theirs too:
+# mainSections = ["notes"]
 ShowThemeInfo = true
 toc = false # Default no ToC, declare "toc: true" in post for override
+# marginNoteInd = "*" # marker of margin notes (default "*")
+imageMaxWidth = 1440 # Wider images of assets/img are resized (WebP)
 
 [languages]
   [languages.en]
     title = "RFCish demo"
-  [languages.en.params]
-    subtitle = "Hi everyone :wave: ! Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut tempore et dolore vero eos et accusamus corrupti quos dolores mollitia animi est."
-    languageName = "en"
+    label = "English"
+    locale = "en-US"
     weight = 1
+  [languages.en.params]
+    subtitle = "Notes on email, Windows logs and Hugo :wave: written in the plain-text style of RFCs."
   [languages.fr]
     title = "RFCish demo"
-  [languages.fr.params]
-    subtitle = "Hi everyone :wave: ! Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut tempore et dolore vero eos et accusamus corrupti quos dolores mollitia animi est."
-    languageName = "fr"
+    label = "Français"
+    locale = "fr-FR"
     weight = 2
+  [languages.fr.params]
+    subtitle = "Notes sur la messagerie, les journaux Windows et Hugo :wave: écrites dans le style texte brut des RFC."
 
 [taxonomies]
   category = 'categories'
@@ -40,13 +45,16 @@ toc = false # Default no ToC, declare "toc: true" in post for override
   [markup.goldmark.extensions.extras.insert]
     enable = true
   [markup.goldmark.extensions.extras.mark]
-    enable = true
+    enable = true # ==highlight==, as in Obsidian
   [markup.goldmark.extensions.extras.subscript]
     enable = true
   [markup.goldmark.extensions.extras.superscript]
     enable = true
   [markup.goldmark.renderer]
     unsafe = true
+  [markup.goldmark.parser]
+    # Lets render-image.html turn standalone images into numbered figures
+    wrapStandAloneImageWithinParagraph = false
 	[markup.tableOfContents]
 		startLevel = 2 # ToC starts from H2
 		endLevel = 6 # ToC ends at H6
@@ -58,11 +66,11 @@ pagersize = 20
 [menus]
   [[menus.main]]
     name = 'Posts'
-    pageRef = '/posts'
+    pageRef = '/'
     weight = 10
   [[menus.main]]
-    name = 'Notes'
-    pageRef = '/notes'
+    name = 'Tags'
+    pageRef = '/tags'
     weight = 20
   [[menus.main]]
     name = 'About'
